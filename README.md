@@ -10,11 +10,11 @@
   <img alt="Hosts: ZCode · Codex · OpenCode" src="https://img.shields.io/badge/hosts-ZCode%20%C2%B7%20Codex%20%C2%B7%20OpenCode-success">
 </p>
 
-基于 git 提交或工作区改动的选择性集成验证：分析影响面，准备环境，通过真实页面验证变更行为，分别保存模块知识与本次证据。P0 冒烟和变更验收分开记录，未覆盖的必要场景不会因已有提交基线而被跳过。
+根据 git 提交或工作区改动，按业务风险选择集成验证场景。从实际入口检查结果，分别保存模块知识与本次证据。P0 冒烟和变更验收分开记录，已有提交基线不能覆盖尚未验证的必要场景。
 
 ## 使用方式
 
-用「测一下最近的提交/改动」「跑集成测试」「验证这批提交/这次改动」「回归验证」等说法触发。不用于单元测试编写或纯代码审查。需要支持 skills 的宿主（ZCode / Codex / OpenCode）与可用的浏览器工具。
+用「测一下最近的提交/改动」「跑集成测试」「验证这批提交/这次改动」「回归验证」等说法触发。不用于单元测试编写或纯代码审查。需要支持 skills 的宿主（ZCode / Codex / OpenCode），页面验证另需浏览器工具。
 
 ## 工作原理
 
@@ -32,7 +32,7 @@ flowchart LR
 | 1 确定范围 | 采用用户明确的提交/工作区/目标；P0 冒烟与变更验收分开列出 | [analysis.md](phases/analysis.md) |
 | 2 分析影响面 | 按各仓库最终差异匹配模块，未命中时追踪服务、API 与页面入口 | [analysis.md](phases/analysis.md) |
 | 3 准备环境 | 核对环境与待测版本，优先复用已运行的匹配服务 | [env.md](phases/env.md) |
-| 4 执行验证 | 真实页面场景 + 与验收目标对应的证据（截图、请求、数据核对） | [execute.md](phases/execute.md) |
+| 4 执行验证 | 从实际入口验证场景，按目标核对页面、请求或数据 | [execute.md](phases/execute.md) |
 | 5 报告与沉淀 | 本次证据写入 run，已核实的稳定知识才更新模块 | [execute.md](phases/execute.md) |
 
 ## 设计原则

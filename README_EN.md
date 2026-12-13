@@ -10,11 +10,11 @@
   <img alt="Hosts: ZCode · Codex · OpenCode" src="https://img.shields.io/badge/hosts-ZCode%20%C2%B7%20Codex%20%C2%B7%20OpenCode-success">
 </p>
 
-Selective integration verification driven by git commits or working-tree changes: analyze the impact surface, prepare the environment, verify changed behavior through real pages, and record reusable module knowledge and per-run evidence separately. P0 smoke checks and change acceptance are tracked independently, so necessary scenarios are never skipped just because a commit baseline already exists.
+Select integration scenarios based on business risks in git commits or working-tree changes. Verify outcomes through the relevant entry points and record reusable module knowledge separately from run evidence. Track P0 smoke checks and change acceptance separately so a commit baseline never hides unverified scenarios.
 
 ## Usage
 
-Trigger it with requests like "test the recent commits/changes", "run integration tests", "verify this batch of commits / this change", or "regression check". It is not for writing unit tests or pure code review. Requires a host that supports skills (ZCode / Codex / OpenCode) and an available browser tool.
+Trigger it with requests like "test the recent commits/changes", "run integration tests", "verify this batch of commits / this change", or "regression check". It is not for writing unit tests or pure code review. Requires a host that supports skills (ZCode / Codex / OpenCode). Page verification also requires a browser tool.
 
 ## How it works
 
@@ -32,7 +32,7 @@ flowchart LR
 | 1 Scope | Use the commits/worktree/goal the user stated; list P0 smoke and change acceptance separately | [analysis.md](phases/analysis.md) |
 | 2 Impact analysis | Match modules by each repo's final diff; trace services, APIs, and page entries on a miss | [analysis.md](phases/analysis.md) |
 | 3 Environment | Verify environment and target version; prefer reusing already-running matching services | [env.md](phases/env.md) |
-| 4 Execute | Real-page scenarios plus evidence matching the acceptance goal (screenshots, requests, data checks) | [execute.md](phases/execute.md) |
+| 4 Execute | Exercise the relevant entry points and check pages, requests or data against expected outcomes | [execute.md](phases/execute.md) |
 | 5 Report & capture | Run evidence goes to runs/; only verified stable knowledge updates modules/ | [execute.md](phases/execute.md) |
 
 ## Design principles
