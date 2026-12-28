@@ -53,6 +53,7 @@ projects/         Local accumulation area (git-ignored, not synced)
   └── <project>/
       ├── env.md             Linked repos, start commands, addresses, credential sources, and environment limits
       ├── tested-commits.md  Per-repo versions with scope/depth/scenario coverage and relevant dirty state
+      ├── tools/             Project-local reusable scripts (optional, git-ignored)
       ├── modules/*.md       Stable knowledge: trigger scope, call chains, entries, scenarios, and evidence criteria
       └── runs/*.md          Actual operations, results, evidence, and uncovered items for each run
 ```
