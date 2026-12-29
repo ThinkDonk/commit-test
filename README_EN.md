@@ -40,6 +40,7 @@ flowchart LR
 - **Knowledge and evidence stay separate**: steps and past results in modules do not prove this run; every run is recorded independently.
 - **Baselines advance by coverage**: a P0 pass at the same HEAD cannot skip pending change-acceptance scenarios; anything uncovered means the batch is not accepted.
 - **Real-page evidence**: builds, API checks, and read-only database queries can supplement evidence but never stand in for having walked the real page.
+- **Expectations come from requirements**: acceptance expectations must rest on the original requirement, business context, or confirmed decisions; a diff and tests from the same change only show what changed, not the business rule.
 - **Honest records**: failures, blocks, degradations, and skipped steps are all stated; missing evidence is marked as not retained, never fabricated.
 
 ## Structure
